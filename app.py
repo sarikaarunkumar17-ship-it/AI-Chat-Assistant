@@ -111,7 +111,7 @@ if prompt:
 
         with st.chat_message("assistant"):
             st.markdown(answer)
-            
+
     except Exception as e:
         st.error(f"Error type: {type(e).__name__}")
         code = getattr(e, "code", None)
