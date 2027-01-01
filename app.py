@@ -111,12 +111,12 @@ if prompt:
 
         with st.chat_message("assistant"):
             st.markdown(answer)
-
-    except Exception:
-        st.error(
-            "Response failed. Check Gemini API access, "
-            "free quota or try again later."
-        )
+            
+    except Exception as e:
+        st.error(f"Error type: {type(e).__name__}")
+        code = getattr(e, "code", None)
+        if isinstance(code, int):
+            st.write(f"API status code: {code}")
 
 st.sidebar.subheader("Token Usage")
 st.sidebar.write(st.session_state.tokens)
